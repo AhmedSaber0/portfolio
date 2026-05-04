@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ahmed Saber | Tech Lead & Solutions Architect</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+        
+        body { 
+            font-family: 'Inter', sans-serif; 
+            scroll-behavior: smooth;
+            background-color: #ffffff;
+            color: #1e293b;
+        }
+
+        .section-spacing { padding: 80px 0; }
+        
+        .btn-primary {
+            background-color: #2563eb;
+            color: white;
+            transition: all 0.3s ease;
+        }
+        .btn-primary:hover {
+            background-color: #1d4ed8;
+            transform: translateY(-1px);
+        }
+
+        .card-light {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            transition: all 0.3s ease;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+        .card-light:hover {
+            border-color: #2563eb;
+            box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.05);
+        }
+
+        .tech-tag {
+            background: #f1f5f9;
+            color: #475569;
+            font-size: 0.7rem;
+            font-weight: 600;
+            padding: 3px 10px;
+            border-radius: 4px;
+            text-transform: uppercase;
+        }
+
+        .nav-link {
+            color: #64748b;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+        .nav-link:hover { color: #2563eb; }
+
+        .line-accent {
+            width: 40px;
+            height: 4px;
+            background: #2563eb;
+            margin-bottom: 1.5rem;
+        }
+
+        .store-link {
+            font-size: 0.75rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            color: #475569;
+            transition: all 0.2s;
+        }
+        .store-link:hover {
+            background: #f8fafc;
+            border-color: #2563eb;
+            color: #2563eb;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full z-50 bg-white/80 backdrop-blur-md border-b border-slate-100">
+        <div class="max-w-6xl mx-auto px-6 h-20 flex items-center justify-between">
+            <div class="flex items-center space-x-3">
+                <span class="font-extrabold text-xl tracking-tight text-blue-600">AS.</span>
+                <span class="font-bold text-slate-900 hidden sm:inline-block">Ahmed Saber</span>
+            </div>
+            <div class="hidden md:flex items-center space-x-10 text-sm">
+                <a href="#experience" class="nav-link">Experience</a>
+                <a href="#projects" class="nav-link">Portfolio</a>
+                <a href="#skills" class="nav-link">Expertise</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="pt-44 pb-20 px-6">
+        <div class="max-w-6xl mx-auto">
+            <div class="max-w-3xl">
+                <p class="text-blue-600 font-bold tracking-widest uppercase text-xs mb-4">Tech Lead & Solutions Architect</p>
+                <h1 class="text-3xl md:text-4xl font-extrabold text-slate-900 mb-6 leading-tight tracking-tight">
+                    Architecting Scalable Mobile <br/>Platforms at Enterprise Scale.
+                </h1>
+                <p class="text-lg text-slate-500 mb-10 leading-relaxed font-normal">
+                    Seasoned Tech Lead with <span class="text-slate-900 font-semibold">11+ years</span> of experience specializing in Android, Flutter, and Java Spring Boot. Proven track record leading cross-functional teams and shipping apps with <span class="text-slate-900 font-semibold">millions of users</span> across MENA.
+                </p>
+                
+                <!-- Quick Info & Socials -->
+                <div class="flex flex-col space-y-6">
+                    <div class="flex flex-wrap items-center gap-8 text-sm font-medium text-slate-500">
+                        <div class="flex items-center space-x-2">
+                            <i class="fas fa-envelope text-blue-600"></i>
+                            <a href="mailto:ahmedsaberdroid@gmail.com" class="hover:text-blue-600 transition">ahmedsaberdroid@gmail.com</a>
+                        </div>
+                        <div class="flex items-center space-x-2">
+                            <i class="fas fa-phone text-blue-600"></i>
+                            <span>+20 01147871983</span>
+                        </div>
+                    </div>
+                    
+                    <div class="flex flex-wrap items-center gap-4">
+                        <a href="https://www.linkedin.com/in/ahmedsaber2" target="_blank" class="flex items-center space-x-2 px-4 py-2 border border-slate-200 rounded-lg hover:border-blue-600 hover:text-blue-600 transition text-sm font-bold">
+                            <i class="fab fa-linkedin"></i>
+                            <span>LinkedIn</span>
+                        </a>
+                        <a href="https://github.com/AhmedSaber0" target="_blank" class="flex items-center space-x-2 px-4 py-2 border border-slate-200 rounded-lg hover:border-blue-600 hover:text-blue-600 transition text-sm font-bold">
+                            <i class="fab fa-github"></i>
+                            <span>GitHub</span>
+                        </a>
+                        <a href="#projects" class="btn-primary px-6 py-2 rounded-lg font-bold text-sm">
+                            View Apps
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Projects Section -->
+    <section id="projects" class="section-spacing px-6 bg-slate-50/30 border-y border-slate-50">
+        <div class="max-w-6xl mx-auto">
+            <div class="mb-16">
+                <div class="line-accent"></div>
+                <h2 class="text-3xl font-extrabold text-slate-900">Core Portfolio</h2>
+                <p class="text-slate-500 mt-2">Enterprise-grade platforms serving massive user bases in KSA & Egypt.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Kazyon Plus -->
+                <div class="card-light rounded-2xl p-6">
+                    <div class="h-10 w-10 bg-blue-50 rounded-lg flex items-center justify-center mb-6">
+                        <i class="fas fa-shopping-cart text-blue-600"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">Kazyon Plus</h3>
+                    <p class="text-sm text-slate-500 mb-6 flex-1">All-in-one loyalty, payments, and online grocery platform. Complex fintech integration with millions of transactions.</p>
+                    <div class="flex flex-wrap gap-2 mb-6">
+                        <span class="tech-tag">Android</span>
+                        <span class="tech-tag">Flutter</span>
+                        <span class="tech-tag">Fintech</span>
+                    </div>
+                    <a href="https://play.google.com/store/apps/details?id=com.kazyon.customer" target="_blank" class="store-link">
+                        <i class="fab fa-google-play text-lg"></i> <span>Play Store</span>
+                    </a>
+                </div>
+
+                <!-- Abdal Suite -->
+                <div class="card-light rounded-2xl p-6">
+                    <div class="h-10 w-10 bg-blue-50 rounded-lg flex items-center justify-center mb-6">
+                        <i class="fas fa-users-cog text-blue-600"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">Abdal Suite</h3>
+                    <p class="text-sm text-slate-500 mb-6 flex-1">Ecosystem for Saudi staffing. Includes client booking, workforce management, and employee portals.</p>
+                    <div class="flex flex-wrap gap-2 mb-6">
+                        <span class="tech-tag">Flutter</span>
+                        <span class="tech-tag">iOS/Android</span>
+                        <span class="tech-tag">HR Tech</span>
+                    </div>
+                    <div class="grid grid-cols-2 gap-2">
+                        <a href="https://apps.apple.com/eg/app/abdal-home-services/id6472266122" target="_blank" class="store-link">
+                            <i class="fab fa-apple"></i> <span>Home (iOS)</span>
+                        </a>
+                        <a href="https://play.google.com/store/apps/details?id=com.code95.abdal.employee" target="_blank" class="store-link">
+                            <i class="fab fa-google-play"></i> <span>Employee</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Maxab -->
+                <div class="card-light rounded-2xl p-6">
+                    <div class="h-10 w-10 bg-blue-50 rounded-lg flex items-center justify-center mb-6">
+                        <i class="fas fa-truck text-blue-600"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">Maxab Ecosystem</h3>
+                    <p class="text-sm text-slate-500 mb-6 flex-1">Retailer, Sales, and Driver apps connecting food retailers with suppliers across Egypt from the ground up.</p>
+                    <div class="flex flex-wrap gap-2 mb-6">
+                        <span class="tech-tag">Android</span>
+                        <span class="tech-tag">Kotlin</span>
+                        <span class="tech-tag">Logistics</span>
+                    </div>
+                    <a href="https://play.google.com/store/apps/details?id=com.maxab.maxab" target="_blank" class="store-link">
+                        <i class="fab fa-google-play"></i> <span>Retailer App</span>
+                    </a>
+                </div>
+
+                <!-- Goodsmart -->
+                <div class="card-light rounded-2xl p-6">
+                    <div class="h-10 w-10 bg-blue-50 rounded-lg flex items-center justify-center mb-6">
+                        <i class="fas fa-leaf text-blue-600"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">Goodsmart</h3>
+                    <p class="text-sm text-slate-500 mb-6 flex-1">Premium contactless grocery shopping and inventory tracking system with real-time stock and barcode scanning.</p>
+                    <div class="flex flex-wrap gap-2 mb-6">
+                        <span class="tech-tag">Android</span>
+                        <span class="tech-tag">Java</span>
+                        <span class="tech-tag">Flutter</span>
+                    </div>
+                    <a href="https://play.google.com/store/apps/details?id=hussein.apps.talabaty" target="_blank" class="store-link">
+                        <i class="fab fa-google-play"></i> <span>View on Play Store</span>
+                    </a>
+                </div>
+
+                <!-- Akletna -->
+                <div class="card-light rounded-2xl p-6">
+                    <div class="h-10 w-10 bg-blue-50 rounded-lg flex items-center justify-center mb-6">
+                        <i class="fas fa-utensils text-blue-600"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">Akletna</h3>
+                    <p class="text-sm text-slate-500 mb-6 flex-1">Food delivery and restaurant management ecosystem with Google Maps integration and payment gateways.</p>
+                    <div class="flex flex-wrap gap-2 mb-6">
+                        <span class="tech-tag">Flutter</span>
+                        <span class="tech-tag">Maps API</span>
+                        <span class="tech-tag">Payments</span>
+                    </div>
+                    <div class="grid grid-cols-2 gap-2">
+                        <a href="https://play.google.com/store/apps/details?id=com.akletna.client.akletna_client" target="_blank" class="store-link">
+                            <i class="fab fa-google-play"></i> <span>Client</span>
+                        </a>
+                        <a href="https://play.google.com/store/apps/details?id=com.akletna.partner.akletna_partner" target="_blank" class="store-link">
+                            <i class="fab fa-google-play"></i> <span>Partner</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Elevate Fitness -->
+                <div class="card-light rounded-2xl p-6">
+                    <div class="h-10 w-10 bg-blue-50 rounded-lg flex items-center justify-center mb-6">
+                        <i class="fas fa-dumbbell text-blue-600"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">Elevate Fitness</h3>
+                    <p class="text-sm text-slate-500 mb-6 flex-1">Comprehensive fitness management app with session booking and progress tracking for gym communities.</p>
+                    <div class="flex flex-wrap gap-2 mb-6">
+                        <span class="tech-tag">Flutter</span>
+                        <span class="tech-tag">Booking</span>
+                    </div>
+                    <a href="https://apps.apple.com/us/app/elevate-egypt/id1603366568" target="_blank" class="store-link">
+                        <i class="fab fa-apple"></i> <span>View on App Store</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Archive Section -->
+    <section class="section-spacing px-6">
+        <div class="max-w-6xl mx-auto">
+            <div class="mb-12">
+                <h2 class="text-2xl font-bold text-slate-900 mb-2">Full Project Archive</h2>
+                <p class="text-slate-500">Other notable applications across diverse industries.</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
+                <!-- Modeer AlBait -->
+                <div class="p-5 border border-slate-100 rounded-xl hover:border-blue-200 transition">
+                    <h4 class="font-bold text-slate-900 mb-1">Modeer AlBait</h4>
+                    <p class="text-xs text-slate-500 leading-relaxed mb-4">Home services app with task scheduling and maintenance booking.</p>
+                    <div class="flex flex-wrap gap-2 mb-4">
+                        <span class="tech-tag">Flutter</span>
+                    </div>
+                    <div class="grid grid-cols-1 gap-2">
+                        <a href="https://play.google.com/store/apps/details?id=com.amanah.modeer_albait" target="_blank" class="store-link py-2">
+                            <i class="fab fa-google-play"></i> <span>User App</span>
+                        </a>
+                        <a href="https://play.google.com/store/apps/details?id=com.moderalbaittech.moderalbaittech" target="_blank" class="store-link py-2">
+                            <i class="fab fa-google-play"></i> <span>Technician App</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Bya3h -->
+                <div class="p-5 border border-slate-100 rounded-xl hover:border-blue-200 transition">
+                    <div class="flex justify-between items-start mb-3">
+                        <h4 class="font-bold text-slate-900">Bya3h Marketplace</h4>
+                        <a href="https://play.google.com/store/apps/details?id=com.application.bya3h" target="_blank" class="text-blue-600"><i class="fas fa-external-link-alt text-xs"></i></a>
+                    </div>
+                    <p class="text-xs text-slate-500 leading-relaxed mb-4">C2C bridge for buyers and sellers to manage listed products.</p>
+                    <span class="tech-tag">Android</span>
+                </div>
+
+                <!-- Silk MM -->
+                <div class="p-5 border border-slate-100 rounded-xl hover:border-blue-200 transition">
+                    <div class="flex justify-between items-start mb-3">
+                        <h4 class="font-bold text-slate-900">Silk MM Group</h4>
+                        <a href="https://play.google.com/store/apps/details?id=com.be4em.silk" target="_blank" class="text-blue-600"><i class="fas fa-external-link-alt text-xs"></i></a>
+                    </div>
+                    <p class="text-xs text-slate-500 leading-relaxed mb-4">Digital company profile and portfolio app for Silk MM Group.</p>
+                    <span class="tech-tag">Android</span>
+                </div>
+
+                <!-- Clinic Gulf -->
+                <div class="p-5 border border-slate-100 rounded-xl hover:border-blue-200 transition">
+                    <h4 class="font-bold text-slate-900 mb-1">Clinic Gulf</h4>
+                    <p class="text-xs text-slate-500 leading-relaxed mb-4">Kuwait's #1 clinic booking app. Search and book doctors by location.</p>
+                    <span class="tech-tag">Android</span>
+                </div>
+
+                <!-- Ro5sa -->
+                <div class="p-5 border border-slate-100 rounded-xl hover:border-blue-200 transition">
+                    <h4 class="font-bold text-slate-900 mb-1">Ro5sa</h4>
+                    <p class="text-xs text-slate-500 leading-relaxed mb-4">Marketplace connecting learners with driving instructors.</p>
+                    <span class="tech-tag">Android</span>
+                </div>
+
+                <!-- Elmoqawel -->
+                <div class="p-5 border border-slate-100 rounded-xl hover:border-blue-200 transition">
+                    <h4 class="font-bold text-slate-900 mb-1">Elmoqawel</h4>
+                    <p class="text-xs text-slate-500 leading-relaxed mb-4">Aggregator for contractors and construction needs.</p>
+                    <span class="tech-tag">Android</span>
+                </div>
+
+                <!-- My Safe Road -->
+                <div class="p-5 border border-slate-100 rounded-xl hover:border-blue-200 transition">
+                    <h4 class="font-bold text-slate-900 mb-1">My Safe Road</h4>
+                    <p class="text-xs text-slate-500 leading-relaxed mb-4">GPS-based traffic congestion and real-time road condition app.</p>
+                    <span class="tech-tag">Android</span>
+                </div>
+
+                <!-- Hugu -->
+                <div class="p-5 border border-slate-100 rounded-xl hover:border-blue-200 transition">
+                    <h4 class="font-bold text-slate-900 mb-1">Hugu</h4>
+                    <p class="text-xs text-slate-500 leading-relaxed mb-4">Worldwide gift delivery app for coffee, donuts, and more.</p>
+                    <span class="tech-tag">Android</span>
+                </div>
+
+                <!-- Famous -->
+                <div class="p-5 border border-slate-100 rounded-xl hover:border-blue-200 transition">
+                    <h4 class="font-bold text-slate-900 mb-1">Famous</h4>
+                    <p class="text-xs text-slate-500 leading-relaxed mb-4">Story-sharing platform connecting users with common interests.</p>
+                    <span class="tech-tag">Android</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section id="experience" class="section-spacing px-6 bg-slate-50/50 border-y border-slate-50">
+        <div class="max-w-6xl mx-auto">
+            <div class="mb-16">
+                <div class="line-accent"></div>
+                <h2 class="text-3xl font-extrabold text-slate-900">Career Timeline</h2>
+            </div>
+
+            <div class="space-y-10">
+                <!-- Kazyon -->
+                <div class="card-light p-8 rounded-2xl group flex flex-col md:flex-row gap-8">
+                    <div class="md:w-1/4">
+                        <p class="text-sm font-bold text-blue-600 uppercase mb-1 tracking-wider">June 2023 – Present</p>
+                        <p class="text-slate-400 text-sm">Cairo, Egypt</p>
+                    </div>
+                    <div class="flex-1">
+                        <div class="flex items-center gap-3 mb-2">
+                            <h3 class="text-xl font-bold">Platform Applications Manager</h3>
+                            <a href="https://www.linkedin.com/company/kazyon-plus/" target="_blank" class="text-slate-300 hover:text-blue-600"><i class="fab fa-linkedin text-lg"></i></a>
+                        </div>
+                        <p class="text-lg font-semibold text-slate-700 mb-4">Kazyon Plus</p>
+                        <ul class="space-y-3 text-slate-500 text-sm max-w-2xl">
+                            <li>• Directing end-to-end mobile strategy for Android, iOS & Flutter applications.</li>
+                            <li>• Architecting scalable fintech & e-commerce flows serving millions of transactions.</li>
+                            <li>• Mentoring cross-functional teams and optimizing CI/CD build performance.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Capiter -->
+                <div class="card-light p-8 rounded-2xl group flex flex-col md:flex-row gap-8">
+                    <div class="md:w-1/4">
+                        <p class="text-sm font-bold text-slate-400 uppercase mb-1 tracking-wider">2021 – 2022</p>
+                    </div>
+                    <div class="flex-1">
+                        <div class="flex items-center gap-3 mb-2">
+                            <h3 class="text-xl font-bold">Senior Android Developer</h3>
+                            <a href="https://www.linkedin.com/company/capiter/" target="_blank" class="text-slate-300 hover:text-blue-600"><i class="fab fa-linkedin text-lg"></i></a>
+                        </div>
+                        <p class="text-lg font-semibold text-slate-700 mb-2">Capiter</p>
+                        <p class="text-slate-500 text-sm">Refactored the Sales Agent app and enhanced the Merchant app for national logistics scale.</p>
+                    </div>
+                </div>
+
+                <!-- Maxab -->
+                <div class="card-light p-8 rounded-2xl group flex flex-col md:flex-row gap-8">
+                    <div class="md:w-1/4">
+                        <p class="text-sm font-bold text-slate-400 uppercase mb-1 tracking-wider">2020 – 2021</p>
+                    </div>
+                    <div class="flex-1">
+                        <div class="flex items-center gap-3 mb-2">
+                            <h3 class="text-xl font-bold">Senior Android Developer</h3>
+                            <a href="https://www.linkedin.com/company/maxab/" target="_blank" class="text-slate-300 hover:text-blue-600"><i class="fab fa-linkedin text-lg"></i></a>
+                        </div>
+                        <p class="text-lg font-semibold text-slate-700 mb-2">Maxab</p>
+                        <p class="text-slate-500 text-sm">Developed the entire Retailer, Sales, and Driver suite from scratch using Kotlin and MVI.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="section-spacing px-6">
+        <div class="max-w-6xl mx-auto text-center">
+            <h2 class="text-2xl font-bold text-slate-900 mb-12">Stack & Expertise</h2>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-12">
+                <div>
+                    <h4 class="font-bold text-slate-900 mb-4">Mobile Core</h4>
+                    <p class="text-sm text-slate-500 leading-loose">Android (Kotlin/Java)<br/>Flutter (Dart)<br/>Jetpack Compose<br/>BLoC / Riverpod</p>
+                </div>
+                <div>
+                    <h4 class="font-bold text-slate-900 mb-4">Backend & APIs</h4>
+                    <p class="text-sm text-slate-500 leading-loose">Java Spring Boot<br/>Hibernate / JPA<br/>RESTful APIs<br/>GraphQL</p>
+                </div>
+                <div>
+                    <h4 class="font-bold text-slate-900 mb-4">DevOps & Cloud</h4>
+                    <p class="text-sm text-slate-500 leading-loose">Docker & K8s<br/>Jenkins / CI/CD<br/>AWS / GCP<br/>Nginx</p>
+                </div>
+                <div>
+                    <h4 class="font-bold text-slate-900 mb-4">Strategy</h4>
+                    <p class="text-sm text-slate-500 leading-loose">Architecture Design<br/>Agile Leadership<br/>Product Roadmap<br/>Technical Mentoring</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <footer id="contact" class="pt-20 pb-16 px-6 border-t border-slate-100">
+        <div class="max-w-6xl mx-auto text-center">
+            <h2 class="text-4xl font-extrabold text-slate-900 mb-4 tracking-tight">Let's build together.</h2>
+            <p class="text-slate-500 mb-8">Ready to architect your next large-scale mobile solution.</p>
+            <div class="flex flex-wrap justify-center gap-4 mb-12">
+                <a href="mailto:ahmedsaberdroid@gmail.com" class="btn-primary px-8 py-3 rounded-lg font-bold">Email Me</a>
+                <a href="https://www.linkedin.com/in/ahmedsaber2" target="_blank" class="px-8 py-3 border border-slate-200 rounded-lg font-bold hover:bg-slate-50 transition">LinkedIn</a>
+            </div>
+            <p class="text-xs text-slate-400 font-medium uppercase tracking-widest">&copy; <script>document.write(new Date().getFullYear())</script> Ahmed Saber. Tech Lead | Architect.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
