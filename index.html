@@ -3,510 +3,1650 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ahmed Saber | Tech Lead & Solutions Architect</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <title>Ahmed Saber | Tech Lead &amp; Solutions Architect</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
-        
-        body { 
-            font-family: 'Inter', sans-serif; 
+        /* ==========================================================================
+           Design Tokens & Color System
+           ========================================================================== */
+        :root {
+            --surface-dark: #0B0F14;
+            --surface-dark-elevated: #121821;
+            --ink-light: #F4F6F8;
+            --ink-light-muted: #9CA7B5;
+
+            --surface-stone: #F4F5F7;
+            --surface-stone-secondary: #EAECEF;
+            --surface-white: #FFFFFF;
+
+            --ink-primary: #0D1117;
+            --ink-muted: #4B5563;
+
+            --accent: #1446FF;
+            --accent-hover: #0E35CC;
+
+            --border-light: rgba(13, 17, 23, 0.12);
+            --border-dark: rgba(244, 246, 248, 0.14);
+
+            --font-display: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+            --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+
+            /* Locked 3-tier typographic scale below hero */
+            --text-heading: clamp(1.85rem, 3.2vw, 2.75rem);
+            --text-body: 1rem;
+            --text-sm: 0.875rem;
+
+            --nav-height: 72px;
+            --container-max: 1200px;
+            --radius-sm: 4px;
+            --radius-md: 6px;
+        }
+
+        /* ==========================================================================
+           Base Reset & Accessibility
+           ========================================================================== */
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
             scroll-behavior: smooth;
-            background-color: #ffffff;
-            color: #1e293b;
+            font-size: 16px;
+            background-color: var(--surface-stone);
+            color: var(--ink-primary);
         }
 
-        .section-spacing { padding: 80px 0; }
-        
-        .btn-primary {
-            background-color: #2563eb;
-            color: white;
-            transition: all 0.3s ease;
-        }
-        .btn-primary:hover {
-            background-color: #1d4ed8;
-            transform: translateY(-1px);
+        body {
+            font-family: var(--font-body);
+            font-size: var(--text-body);
+            line-height: 1.6;
+            color: var(--ink-primary);
+            background-color: var(--surface-stone);
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            overflow-x: hidden;
         }
 
-        .card-light {
-            background: #ffffff;
-            border: 1px solid #e2e8f0;
-            transition: all 0.3s ease;
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        button {
+            font-family: inherit;
+            cursor: pointer;
+            border: none;
+            background: none;
+        }
+
+        :focus-visible {
+            outline: 2px solid var(--accent);
+            outline-offset: 3px;
+            border-radius: 2px;
+        }
+
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0;
+        }
+
+        .container {
+            width: 100%;
+            max-width: var(--container-max);
+            margin: 0 auto;
+            padding: 0 clamp(20px, 4vw, 48px);
+        }
+
+        .tabular {
+            font-variant-numeric: tabular-nums;
+        }
+
+        /* ==========================================================================
+           Typography Hierarchy
+           ========================================================================== */
+        h1, h2 {
+            font-family: var(--font-display);
+            font-weight: 700;
+            color: inherit;
+        }
+
+        h2 {
+            font-size: var(--text-heading);
+            line-height: 1.08;
+            letter-spacing: -0.03em;
+        }
+
+        h3 {
+            font-family: var(--font-body);
+            font-size: var(--text-body);
+            font-weight: 700;
+            line-height: 1.4;
+            color: var(--ink-primary);
+        }
+
+        p {
+            font-size: var(--text-body);
+            max-width: 62ch;
+        }
+
+        /* ==========================================================================
+           Navigation Bar & Mobile Drawer
+           ========================================================================== */
+        .site-header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: var(--nav-height);
+            z-index: 100;
+            background-color: transparent;
+            border-bottom: 1px solid transparent;
+            color: var(--ink-light);
+            transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease, backdrop-filter 0.25s ease;
+        }
+
+        .site-header.scrolled {
+            background-color: rgba(244, 245, 247, 0.94);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            color: var(--ink-primary);
+            border-bottom-color: var(--border-light);
+        }
+
+        .nav-inner {
             height: 100%;
             display: flex;
-            flex-direction: column;
-        }
-        .card-light:hover {
-            border-color: #2563eb;
-            box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.05);
+            align-items: center;
+            justify-content: space-between;
+            gap: 24px;
         }
 
-        .tech-tag {
-            background: #f1f5f9;
-            color: #475569;
-            font-size: 0.7rem;
-            font-weight: 600;
-            padding: 3px 10px;
-            border-radius: 4px;
-            text-transform: uppercase;
+        .brand-wordmark {
+            font-family: var(--font-display);
+            font-size: 1.25rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            white-space: nowrap;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 32px;
         }
 
         .nav-link {
-            color: #64748b;
+            font-size: var(--text-sm);
             font-weight: 500;
-            transition: color 0.2s;
+            color: var(--ink-light-muted);
+            padding: 8px 0;
+            position: relative;
+            transition: color 0.2s ease;
         }
-        .nav-link:hover { color: #2563eb; }
 
-        .line-accent {
+        .nav-link:hover,
+        .nav-link:focus-visible {
+            color: var(--ink-light);
+        }
+
+        .site-header.scrolled .nav-link {
+            color: var(--ink-muted);
+        }
+
+        .site-header.scrolled .nav-link:hover,
+        .site-header.scrolled .nav-link:focus-visible {
+            color: var(--ink-primary);
+        }
+
+        .nav-toggle {
+            display: none;
+            width: 44px;
+            height: 44px;
+            align-items: center;
+            justify-content: center;
+            color: inherit;
+            margin-right: -10px;
+        }
+
+        /* Mobile Drawer */
+        .mobile-drawer {
+            position: fixed;
+            inset: 0;
+            z-index: 90;
+            background-color: var(--surface-dark);
+            color: var(--ink-light);
+            padding: calc(var(--nav-height) + 32px) clamp(20px, 6vw, 40px) 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            opacity: 0;
+            pointer-events: none;
+            transform: translateY(-8px);
+            transition: opacity 0.25s ease, transform 0.25s ease;
+        }
+
+        .mobile-drawer.open {
+            opacity: 1;
+            pointer-events: auto;
+            transform: translateY(0);
+        }
+
+        .mobile-nav-list {
+            display: flex;
+            flex-direction: column;
+            border-top: 1px solid var(--border-dark);
+        }
+
+        .mobile-nav-link {
+            display: block;
+            padding: 18px 0;
+            font-family: var(--font-display);
+            font-size: var(--text-heading);
+            font-weight: 600;
+            border-bottom: 1px solid var(--border-dark);
+            color: var(--ink-light);
+            transition: color 0.2s ease;
+        }
+
+        .mobile-nav-link:hover {
+            color: var(--accent);
+        }
+
+        .mobile-drawer-meta {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            font-size: var(--text-sm);
+            color: var(--ink-light-muted);
+        }
+
+        /* ==========================================================================
+           Primary CTA Button
+           ========================================================================== */
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            background-color: var(--accent);
+            color: #FFFFFF;
+            font-size: var(--text-body);
+            font-weight: 600;
+            padding: 14px 26px;
+            border-radius: var(--radius-sm);
+            transition: background-color 0.2s ease, transform 0.2s ease;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--accent-hover);
+            transform: translateY(-1px);
+        }
+
+        .btn-primary:active {
+            transform: translateY(0);
+        }
+
+        /* ==========================================================================
+           Section 1: Full-Bleed Dark Architectural Hero
+           ========================================================================== */
+        .hero {
+            position: relative;
+            min-height: 92dvh;
+            background-color: var(--surface-dark);
+            color: var(--ink-light);
+            display: flex;
+            align-items: center;
+            padding: calc(var(--nav-height) + 64px) 0 88px;
+            overflow: hidden;
+        }
+
+        #hero-canvas {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            display: block;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            width: 100%;
+        }
+
+        .hero-title {
+            font-size: clamp(3.25rem, 7vw, 6.5rem);
+            line-height: 0.94;
+            letter-spacing: -0.04em;
+            max-width: 16ch;
+            margin-bottom: 32px;
+            color: var(--ink-light);
+        }
+
+        .hero-subtitle {
+            font-size: var(--text-body);
+            color: var(--ink-light-muted);
+            max-width: 56ch;
+            margin-bottom: 44px;
+            line-height: 1.65;
+        }
+
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 28px 36px;
+        }
+
+        .hero-inline-links {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 16px 28px;
+        }
+
+        .inline-link-dark {
+            font-size: var(--text-sm);
+            font-weight: 500;
+            color: var(--ink-light-muted);
+            padding: 6px 0;
+            border-bottom: 1px solid transparent;
+            transition: color 0.2s ease, border-color 0.2s ease;
+        }
+
+        .inline-link-dark:hover {
+            color: var(--ink-light);
+            border-bottom-color: var(--accent);
+        }
+
+        /* ==========================================================================
+           Section 2: Core Portfolio (#projects)
+           ========================================================================== */
+        .section {
+            padding: clamp(72px, 9vw, 120px) 0;
+        }
+
+        .section-stone {
+            background-color: var(--surface-stone);
+            color: var(--ink-primary);
+        }
+
+        .section-white {
+            background-color: var(--surface-white);
+            color: var(--ink-primary);
+        }
+
+        .section-dark {
+            background-color: var(--surface-dark);
+            color: var(--ink-light);
+        }
+
+        .section-header {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            margin-bottom: 48px;
+        }
+
+        .section-lead {
+            color: var(--ink-muted);
+            font-size: var(--text-body);
+            max-width: 60ch;
+        }
+
+        /* Connected Segmented Tab Control with Sliding Underline */
+        .filter-bar {
+            position: relative;
+            display: inline-flex;
+            flex-wrap: nowrap;
+            overflow-x: auto;
+            max-width: 100%;
+            border-bottom: 1px solid var(--border-light);
+            margin-bottom: 56px;
+            gap: 28px;
+            scrollbar-width: none;
+        }
+
+        .filter-bar::-webkit-scrollbar {
+            display: none;
+        }
+
+        .filter-tab {
+            position: relative;
+            padding: 12px 0 14px;
+            font-size: var(--text-sm);
+            font-weight: 600;
+            color: var(--ink-muted);
+            white-space: nowrap;
+            transition: color 0.2s ease;
+        }
+
+        .filter-tab:hover {
+            color: var(--ink-primary);
+        }
+
+        .filter-tab[aria-selected="true"] {
+            color: var(--ink-primary);
+        }
+
+        .filter-indicator {
+            position: absolute;
+            bottom: -1px;
+            left: 0;
+            height: 2px;
+            background-color: var(--accent);
+            transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), width 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+            pointer-events: none;
+        }
+
+        /* Asymmetric Editorial 2-Column Showcase */
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: 48px 36px;
+        }
+
+        .project-item {
+            grid-column: span 6;
+            border-top: 1px solid var(--border-light);
+            padding-top: 28px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 24px;
+            transition: opacity 0.25s ease, transform 0.25s ease;
+        }
+
+        .project-item.featured-wide {
+            grid-column: span 7;
+        }
+
+        .project-item.featured-narrow {
+            grid-column: span 5;
+        }
+
+        .project-item.is-hidden {
+            display: none;
+        }
+
+        .project-top {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        .project-heading-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .project-meta {
+            font-size: var(--text-sm);
+            color: var(--ink-muted);
+            font-weight: 500;
+        }
+
+        .project-motif {
             width: 40px;
-            height: 4px;
-            background: #2563eb;
-            margin-bottom: 1.5rem;
+            height: 40px;
+            flex-shrink: 0;
+            color: var(--ink-primary);
+            opacity: 0.85;
+            transition: color 0.2s ease, transform 0.25s ease;
+        }
+
+        .project-item:hover .project-motif {
+            color: var(--accent);
+            transform: translateY(-2px);
+        }
+
+        .project-desc {
+            color: var(--ink-muted);
+            font-size: var(--text-body);
+            line-height: 1.6;
+        }
+
+        .store-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px 24px;
+            padding-top: 8px;
         }
 
         .store-link {
-            font-size: 0.75rem;
-            font-weight: 700;
-            display: flex;
+            display: inline-flex;
             align-items: center;
-            gap: 8px;
-            padding: 10px;
-            border: 1px solid #e2e8f0;
-            border-radius: 8px;
-            color: #475569;
-            transition: all 0.2s;
+            gap: 6px;
+            font-size: var(--text-sm);
+            font-weight: 600;
+            color: var(--ink-primary);
+            padding: 4px 0;
+            border-bottom: 1px solid var(--border-light);
+            transition: color 0.2s ease, border-color 0.2s ease;
         }
+
         .store-link:hover {
-            background: #f8fafc;
-            border-color: #2563eb;
-            color: #2563eb;
+            color: var(--accent);
+            border-bottom-color: var(--accent);
+        }
+
+        .store-link svg {
+            width: 14px;
+            height: 14px;
+            transition: transform 0.2s ease;
+        }
+
+        .store-link:hover svg {
+            transform: translate(2px, -2px);
+        }
+
+        /* ==========================================================================
+           Section 3: Project Archive (#archive)
+           ========================================================================== */
+        .archive-list {
+            border-top: 1px solid var(--border-light);
+        }
+
+        .archive-row {
+            display: grid;
+            grid-template-columns: minmax(180px, 2.5fr) minmax(240px, 4.5fr) minmax(90px, 1.2fr) minmax(180px, 3fr);
+            gap: 16px 28px;
+            align-items: baseline;
+            padding: 22px 0;
+            border-bottom: 1px solid var(--border-light);
+            transition: background-color 0.2s ease;
+        }
+
+        .archive-desc {
+            color: var(--ink-muted);
+            font-size: var(--text-body);
+        }
+
+        .archive-platform {
+            font-size: var(--text-sm);
+            color: var(--ink-muted);
+            font-weight: 500;
+        }
+
+        .archive-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px 18px;
+            justify-content: flex-end;
+        }
+
+        /* ==========================================================================
+           Section 4: Career Timeline (#experience)
+           ========================================================================== */
+        .timeline-layout {
+            display: grid;
+            grid-template-columns: minmax(240px, 4fr) minmax(0, 8fr);
+            gap: 48px 64px;
+            align-items: start;
+        }
+
+        .timeline-sticky {
+            position: sticky;
+            top: calc(var(--nav-height) + 32px);
+        }
+
+        .timeline-list {
+            border-top: 1px solid var(--border-light);
+        }
+
+        .timeline-entry {
+            display: grid;
+            grid-template-columns: 180px 1fr;
+            gap: 16px 32px;
+            padding: 32px 0;
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        .timeline-date-col {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .timeline-date {
+            font-size: var(--text-sm);
+            font-weight: 600;
+            color: var(--ink-primary);
+        }
+
+        .timeline-location {
+            font-size: var(--text-sm);
+            color: var(--ink-muted);
+        }
+
+        .timeline-role-header {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px 12px;
+            margin-bottom: 6px;
+        }
+
+        .timeline-company {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: var(--text-body);
+            font-weight: 500;
+            color: var(--ink-muted);
+            margin-bottom: 14px;
+            transition: color 0.2s ease;
+        }
+
+        a.timeline-company:hover {
+            color: var(--accent);
+        }
+
+        .timeline-bullets {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            color: var(--ink-muted);
+            font-size: var(--text-body);
+        }
+
+        .timeline-bullets li {
+            position: relative;
+            padding-left: 16px;
+            max-width: 62ch;
+        }
+
+        .timeline-bullets li::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: 0.68em;
+            width: 5px;
+            height: 1px;
+            background-color: var(--ink-muted);
+        }
+
+        /* ==========================================================================
+           Section 5: Stack & Expertise (#skills, Dark Obsidian Band)
+           ========================================================================== */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            border-top: 1px solid var(--border-dark);
+        }
+
+        .skill-col {
+            padding: 32px 28px 12px 0;
+            border-right: 1px solid var(--border-dark);
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .skill-col:not(:first-child) {
+            padding-left: 28px;
+        }
+
+        .skill-col:last-child {
+            border-right: none;
+            padding-right: 0;
+        }
+
+        .skill-col h3 {
+            color: var(--ink-light);
+        }
+
+        .skill-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            color: var(--ink-light-muted);
+            font-size: var(--text-body);
+        }
+
+        /* ==========================================================================
+           Section 6: Contact Footer (#contact)
+           ========================================================================== */
+        .site-footer {
+            background-color: var(--surface-stone);
+            border-top: 1px solid var(--border-light);
+            padding: clamp(72px, 9vw, 112px) 0 48px;
+        }
+
+        .footer-main {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            margin-bottom: 72px;
+        }
+
+        .footer-actions {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 24px 36px;
+            margin-top: 12px;
+        }
+
+        .footer-links {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 16px 28px;
+        }
+
+        .inline-link-light {
+            font-size: var(--text-sm);
+            font-weight: 600;
+            color: var(--ink-muted);
+            padding: 6px 0;
+            border-bottom: 1px solid transparent;
+            transition: color 0.2s ease, border-color 0.2s ease;
+        }
+
+        .inline-link-light:hover {
+            color: var(--ink-primary);
+            border-bottom-color: var(--accent);
+        }
+
+        .footer-bottom {
+            padding-top: 28px;
+            border-top: 1px solid var(--border-light);
+            font-size: var(--text-sm);
+            color: var(--ink-muted);
+        }
+
+        /* ==========================================================================
+           Scroll Reveal (Progressive, Never Permanently Hidden)
+           ========================================================================== */
+        .reveal {
+            opacity: 1;
+            transform: translateY(0);
+            transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .js-enhanced .reveal {
+            opacity: 0;
+            transform: translateY(18px);
+        }
+
+        .js-enhanced .reveal.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ==========================================================================
+           Responsive Breakpoints (1440px, 1280px, Tablet, 390px Mobile)
+           ========================================================================== */
+        @media (max-width: 1024px) {
+            .portfolio-grid {
+                gap: 40px 28px;
+            }
+            .project-item,
+            .project-item.featured-wide,
+            .project-item.featured-narrow {
+                grid-column: span 6;
+            }
+            .archive-row {
+                grid-template-columns: 1.5fr 2.5fr 1fr;
+            }
+            .archive-links {
+                grid-column: 1 / -1;
+                justify-content: flex-start;
+            }
+            .timeline-layout {
+                grid-template-columns: 1fr;
+                gap: 32px;
+            }
+            .timeline-sticky {
+                position: static;
+            }
+            .skills-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .skill-col {
+                padding: 28px 24px 28px 0;
+                border-bottom: 1px solid var(--border-dark);
+            }
+            .skill-col:nth-child(2n) {
+                border-right: none;
+                padding-left: 24px;
+                padding-right: 0;
+            }
+            .skill-col:nth-child(2n+1) {
+                padding-left: 0;
+            }
+            .skill-col:nth-last-child(-n+2) {
+                border-bottom: none;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            .nav-toggle {
+                display: inline-flex;
+            }
+            .hero {
+                min-height: 86dvh;
+                padding: calc(var(--nav-height) + 44px) 0 64px;
+            }
+            .project-item,
+            .project-item.featured-wide,
+            .project-item.featured-narrow {
+                grid-column: span 12;
+            }
+            .archive-row {
+                grid-template-columns: 1fr;
+                gap: 8px;
+            }
+            .timeline-entry {
+                grid-template-columns: 1fr;
+                gap: 12px;
+            }
+            .skills-grid {
+                grid-template-columns: 1fr;
+            }
+            .skill-col,
+            .skill-col:nth-child(2n),
+            .skill-col:nth-child(2n+1) {
+                padding: 24px 0;
+                border-right: none;
+                border-bottom: 1px solid var(--border-dark);
+            }
+            .skill-col:last-child {
+                border-bottom: none;
+            }
+        }
+
+        /* ==========================================================================
+           Reduced Motion Respect
+           ========================================================================== */
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+            *, *::before, *::after {
+                transition-duration: 0.01ms !important;
+                animation-duration: 0.01ms !important;
+            }
+            .js-enhanced .reveal {
+                opacity: 1;
+                transform: none;
+            }
         }
     </style>
 </head>
-<body class="antialiased">
+<body>
 
-    <!-- Navigation -->
-    <nav class="fixed top-0 w-full z-50 bg-white/80 backdrop-blur-md border-b border-slate-100">
-        <div class="max-w-6xl mx-auto px-6 h-20 flex items-center justify-between">
-            <div class="flex items-center space-x-3">
-                <span class="font-extrabold text-xl tracking-tight text-blue-600">AS.</span>
-                <span class="font-bold text-slate-900 hidden sm:inline-block">Ahmed Saber</span>
-            </div>
-            <div class="hidden md:flex items-center space-x-10 text-sm">
-                <a href="#experience" class="nav-link">Experience</a>
+    <!-- Fixed Single-Line Navigation -->
+    <header class="site-header" id="site-header">
+        <div class="container nav-inner">
+            <a href="#top" class="brand-wordmark">Ahmed Saber</a>
+
+            <nav class="nav-links" aria-label="Primary navigation">
                 <a href="#projects" class="nav-link">Portfolio</a>
+                <a href="#archive" class="nav-link">Archive</a>
+                <a href="#experience" class="nav-link">Experience</a>
                 <a href="#skills" class="nav-link">Expertise</a>
-            </div>
+                <a href="#contact" class="nav-link">Contact</a>
+            </nav>
+
+            <button class="nav-toggle" id="nav-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-drawer">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true">
+                    <line x1="3" y1="7" x2="21" y2="7"></line>
+                    <line x1="3" y1="17" x2="21" y2="17"></line>
+                </svg>
+            </button>
         </div>
-    </nav>
+    </header>
 
-    <!-- Hero Section -->
-    <section class="pt-44 pb-20 px-6">
-        <div class="max-w-6xl mx-auto">
-            <div class="max-w-3xl">
-                <p class="text-blue-600 font-bold tracking-widest uppercase text-xs mb-4">Tech Lead & Solutions Architect</p>
-                <h1 class="text-3xl md:text-4xl font-extrabold text-slate-900 mb-6 leading-tight tracking-tight">
-                    Architecting Scalable Mobile <br/>Platforms at Enterprise Scale.
-                </h1>
-                <p class="text-lg text-slate-500 mb-10 leading-relaxed font-normal">
-                    Seasoned Tech Lead with <span class="text-slate-900 font-semibold">11+ years</span> of experience specializing in Android, Flutter, and Java Spring Boot. Proven track record leading cross-functional teams and shipping apps with <span class="text-slate-900 font-semibold">millions of users</span> across MENA.
-                </p>
-                
-                <!-- Quick Info & Socials -->
-                <div class="flex flex-col space-y-6">
-                    <div class="flex flex-wrap items-center gap-8 text-sm font-medium text-slate-500">
-                        <div class="flex items-center space-x-2">
-                            <i class="fas fa-envelope text-blue-600"></i>
-                            <a href="mailto:ahmedsaberdroid@gmail.com" class="hover:text-blue-600 transition">ahmedsaberdroid@gmail.com</a>
-                        </div>
-                        <div class="flex items-center space-x-2">
-                            <i class="fas fa-phone text-blue-600"></i>
-                            <span>+20 01147871983</span>
-                        </div>
-                    </div>
-                    
-                    <div class="flex flex-wrap items-center gap-4">
-                        <a href="https://www.linkedin.com/in/ahmedsaber2" target="_blank" class="flex items-center space-x-2 px-4 py-2 border border-slate-200 rounded-lg hover:border-blue-600 hover:text-blue-600 transition text-sm font-bold">
-                            <i class="fab fa-linkedin"></i>
-                            <span>LinkedIn</span>
-                        </a>
-                        <a href="https://github.com/AhmedSaber0" target="_blank" class="flex items-center space-x-2 px-4 py-2 border border-slate-200 rounded-lg hover:border-blue-600 hover:text-blue-600 transition text-sm font-bold">
-                            <i class="fab fa-github"></i>
-                            <span>GitHub</span>
-                        </a>
-                        <a href="#projects" class="btn-primary px-6 py-2 rounded-lg font-bold text-sm">
-                            View Apps
-                        </a>
-                    </div>
-                </div>
-            </div>
+    <!-- Mobile Navigation Drawer -->
+    <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
+        <nav aria-label="Mobile navigation">
+            <ul class="mobile-nav-list">
+                <li><a href="#projects" class="mobile-nav-link">Portfolio</a></li>
+                <li><a href="#archive" class="mobile-nav-link">Archive</a></li>
+                <li><a href="#experience" class="mobile-nav-link">Experience</a></li>
+                <li><a href="#skills" class="mobile-nav-link">Expertise</a></li>
+                <li><a href="#contact" class="mobile-nav-link">Contact</a></li>
+            </ul>
+        </nav>
+        <div class="mobile-drawer-meta">
+            <a href="mailto:ahmedsaberdroid@gmail.com">ahmedsaberdroid@gmail.com</a>
+            <span class="tabular">+20 01147871983</span>
         </div>
-    </section>
+    </div>
 
-    <!-- Featured Projects Section -->
-    <section id="projects" class="section-spacing px-6 bg-slate-50/30 border-y border-slate-50">
-        <div class="max-w-6xl mx-auto">
-            <div class="mb-16">
-                <div class="line-accent"></div>
-                <h2 class="text-3xl font-extrabold text-slate-900">Core Portfolio</h2>
-                <p class="text-slate-500 mt-2">Enterprise-grade platforms serving massive user bases in KSA & Egypt.</p>
-            </div>
+    <main id="top">
+        <!-- Section 1: Full-Bleed Dark Architectural Hero -->
+        <section class="hero" aria-label="Introduction">
+            <canvas id="hero-canvas" aria-hidden="true"></canvas>
+            <div class="container hero-content">
+                <h1 class="hero-title">Architecting mobile platforms at enterprise scale.</h1>
+                <p class="hero-subtitle">Tech Lead and Solutions Architect with 11+ years shipping Android, Flutter, and Java Spring Boot ecosystems for millions across MENA.</p>
 
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                <!-- Kazyon Plus -->
-                <div class="card-light rounded-2xl p-6">
-                    <div class="h-10 w-10 bg-blue-50 rounded-lg flex items-center justify-center mb-6">
-                        <i class="fas fa-shopping-cart text-blue-600"></i>
-                    </div>
-                    <h3 class="text-xl font-bold mb-2">Kazyon Plus</h3>
-                    <p class="text-sm text-slate-500 mb-6 flex-1">All-in-one loyalty, payments, and online grocery platform. Complex fintech integration with millions of transactions.</p>
-                    <div class="flex flex-wrap gap-2 mb-6">
-                        <span class="tech-tag">Android</span>
-                        <span class="tech-tag">Flutter</span>
-                        <span class="tech-tag">Fintech</span>
-                    </div>
-                    <a href="https://play.google.com/store/apps/details?id=com.kazyon.customer" target="_blank" class="store-link">
-                        <i class="fab fa-google-play text-lg"></i> <span>Play Store</span>
+                <div class="hero-actions">
+                    <a href="#projects" class="btn-primary">
+                        <span>View core portfolio</span>
+                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                            <path d="M8 3v10M4 9l4 4 4-4"/>
+                        </svg>
                     </a>
-                </div>
 
-                <!-- Abdal Suite -->
-                <div class="card-light rounded-2xl p-6">
-                    <div class="h-10 w-10 bg-blue-50 rounded-lg flex items-center justify-center mb-6">
-                        <i class="fas fa-users-cog text-blue-600"></i>
-                    </div>
-                    <h3 class="text-xl font-bold mb-2">Abdal Suite</h3>
-                    <p class="text-sm text-slate-500 mb-6 flex-1">Ecosystem for Saudi staffing. Includes client booking, workforce management, and employee portals.</p>
-                    <div class="flex flex-wrap gap-2 mb-6">
-                        <span class="tech-tag">Flutter</span>
-                        <span class="tech-tag">iOS/Android</span>
-                        <span class="tech-tag">HR Tech</span>
-                    </div>
-                    <div class="grid grid-cols-2 gap-2">
-                        <a href="https://apps.apple.com/eg/app/abdal-home-services/id6472266122" target="_blank" class="store-link">
-                            <i class="fab fa-apple"></i> <span>Home (iOS)</span>
-                        </a>
-                        <a href="https://play.google.com/store/apps/details?id=com.code95.abdal.employee" target="_blank" class="store-link">
-                            <i class="fab fa-google-play"></i> <span>Employee</span>
-                        </a>
-                    </div>
-                </div>
-
-                <!-- Maxab -->
-                <div class="card-light rounded-2xl p-6">
-                    <div class="h-10 w-10 bg-blue-50 rounded-lg flex items-center justify-center mb-6">
-                        <i class="fas fa-truck text-blue-600"></i>
-                    </div>
-                    <h3 class="text-xl font-bold mb-2">Maxab Ecosystem</h3>
-                    <p class="text-sm text-slate-500 mb-6 flex-1">Retailer, Sales, and Driver apps connecting food retailers with suppliers across Egypt from the ground up.</p>
-                    <div class="flex flex-wrap gap-2 mb-6">
-                        <span class="tech-tag">Android</span>
-                        <span class="tech-tag">Kotlin</span>
-                        <span class="tech-tag">Logistics</span>
-                    </div>
-                    <a href="https://play.google.com/store/apps/details?id=com.maxab.maxab" target="_blank" class="store-link">
-                        <i class="fab fa-google-play"></i> <span>Retailer App</span>
-                    </a>
-                </div>
-
-                <!-- Goodsmart -->
-                <div class="card-light rounded-2xl p-6">
-                    <div class="h-10 w-10 bg-blue-50 rounded-lg flex items-center justify-center mb-6">
-                        <i class="fas fa-leaf text-blue-600"></i>
-                    </div>
-                    <h3 class="text-xl font-bold mb-2">Goodsmart</h3>
-                    <p class="text-sm text-slate-500 mb-6 flex-1">Premium contactless grocery shopping and inventory tracking system with real-time stock and barcode scanning.</p>
-                    <div class="flex flex-wrap gap-2 mb-6">
-                        <span class="tech-tag">Android</span>
-                        <span class="tech-tag">Java</span>
-                        <span class="tech-tag">Flutter</span>
-                    </div>
-                    <a href="https://play.google.com/store/apps/details?id=hussein.apps.talabaty" target="_blank" class="store-link">
-                        <i class="fab fa-google-play"></i> <span>View on Play Store</span>
-                    </a>
-                </div>
-
-                <!-- Akletna -->
-                <div class="card-light rounded-2xl p-6">
-                    <div class="h-10 w-10 bg-blue-50 rounded-lg flex items-center justify-center mb-6">
-                        <i class="fas fa-utensils text-blue-600"></i>
-                    </div>
-                    <h3 class="text-xl font-bold mb-2">Akletna Ecosystem</h3>
-                    <p class="text-sm text-slate-500 mb-6 flex-1">Food delivery and restaurant management ecosystem with Google Maps integration and payment gateways.</p>
-                    <div class="flex flex-wrap gap-2 mb-6">
-                        <span class="tech-tag">Flutter</span>
-                        <span class="tech-tag">Maps API</span>
-                        <span class="tech-tag">Payments</span>
-                    </div>
-                    <div class="grid grid-cols-2 gap-2">
-                        <a href="https://play.google.com/store/apps/details?id=com.akletna.client.akletna_client" target="_blank" class="store-link">
-                            <i class="fab fa-google-play"></i> <span>Client (Android)</span>
-                        </a>
-                        <a href="https://apps.apple.com/us/app/akletna/id6744300268" target="_blank" class="store-link">
-                            <i class="fab fa-apple"></i> <span>Client (iOS)</span>
-                        </a>
-                        <a href="https://play.google.com/store/apps/details?id=com.akletna.partner.akletna_partner" target="_blank" class="store-link">
-                            <i class="fab fa-google-play"></i> <span>Partner (Android)</span>
-                        </a>
-                        <a href="https://apps.apple.com/us/app/akletna-partner/id6743355514" target="_blank" class="store-link">
-                            <i class="fab fa-apple"></i> <span>Partner (iOS)</span>
-                        </a>
-                    </div>
-                </div>
-
-                <!-- Elevate Fitness -->
-                <div class="card-light rounded-2xl p-6">
-                    <div class="h-10 w-10 bg-blue-50 rounded-lg flex items-center justify-center mb-6">
-                        <i class="fas fa-dumbbell text-blue-600"></i>
-                    </div>
-                    <h3 class="text-xl font-bold mb-2">Elevate Fitness</h3>
-                    <p class="text-sm text-slate-500 mb-6 flex-1">Comprehensive fitness management app with session booking and progress tracking for gym communities.</p>
-                    <div class="flex flex-wrap gap-2 mb-6">
-                        <span class="tech-tag">Flutter</span>
-                        <span class="tech-tag">Booking</span>
-                    </div>
-                    <div class="grid grid-cols-2 gap-2">
-                        <a href="https://play.google.com/store/apps/details?id=com.skywave.elevate" target="_blank" class="store-link">
-                            <i class="fab fa-google-play"></i> <span>Android</span>
-                        </a>
-                        <a href="https://apps.apple.com/us/app/elevate-egypt/id1603366568" target="_blank" class="store-link">
-                            <i class="fab fa-apple"></i> <span>iOS</span>
-                        </a>
+                    <div class="hero-inline-links">
+                        <a href="mailto:ahmedsaberdroid@gmail.com" class="inline-link-dark">ahmedsaberdroid@gmail.com</a>
+                        <a href="tel:+2001147871983" class="inline-link-dark tabular">+20 01147871983</a>
+                        <a href="https://www.linkedin.com/in/ahmedsaber2" target="_blank" rel="noopener noreferrer" class="inline-link-dark">LinkedIn</a>
+                        <a href="https://github.com/AhmedSaber0" target="_blank" rel="noopener noreferrer" class="inline-link-dark">GitHub</a>
                     </div>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- Archive Section -->
-    <section class="section-spacing px-6">
-        <div class="max-w-6xl mx-auto">
-            <div class="mb-12">
-                <h2 class="text-2xl font-bold text-slate-900 mb-2">Full Project Archive</h2>
-                <p class="text-slate-500">Other notable applications across diverse industries.</p>
-            </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
-                <!-- Modeer AlBait -->
-                <div class="p-5 border border-slate-100 rounded-xl hover:border-blue-200 transition">
-                    <h4 class="font-bold text-slate-900 mb-1">Modeer AlBait</h4>
-                    <p class="text-xs text-slate-500 leading-relaxed mb-4">Home services app with task scheduling and maintenance booking.</p>
-                    <div class="flex flex-wrap gap-2 mb-4">
-                        <span class="tech-tag">Flutter</span>
-                    </div>
-                    <div class="grid grid-cols-1 gap-2">
-                        <a href="https://play.google.com/store/apps/details?id=com.amanah.modeer_albait" target="_blank" class="store-link py-2">
-                            <i class="fab fa-google-play"></i> <span>User (Android)</span>
-                        </a>
-                        <a href="https://apps.apple.com/us/app/mudeer-%D9%85%D8%AF%D9%8A%D8%B1/id6477758512" target="_blank" class="store-link py-2">
-                            <i class="fab fa-apple"></i> <span>User (iOS)</span>
-                        </a>
-                        <a href="https://play.google.com/store/apps/details?id=com.moderalbaittech.moderalbaittech" target="_blank" class="store-link py-2">
-                            <i class="fab fa-google-play"></i> <span>Technician (Android)</span>
-                        </a>
-                    </div>
+        <!-- Section 2: Core Portfolio -->
+        <section id="projects" class="section section-stone">
+            <div class="container">
+                <div class="section-header reveal">
+                    <h2>Core portfolio</h2>
+                    <p class="section-lead">Enterprise platforms serving massive user bases in Egypt, Saudi Arabia, and across MENA.</p>
                 </div>
 
-                <!-- Bya3h -->
-                <div class="p-5 border border-slate-100 rounded-xl hover:border-blue-200 transition">
-                    <div class="flex justify-between items-start mb-3">
-                        <h4 class="font-bold text-slate-900">Bya3h Marketplace</h4>
-                        <a href="https://play.google.com/store/apps/details?id=com.application.bya3h" target="_blank" class="text-blue-600"><i class="fas fa-external-link-alt text-xs"></i></a>
-                    </div>
-                    <p class="text-xs text-slate-500 leading-relaxed mb-4">C2C bridge for buyers and sellers to manage listed products.</p>
-                    <span class="tech-tag">Android</span>
+                <!-- Connected Segmented Tab Control -->
+                <div class="filter-bar" role="tablist" aria-label="Filter core portfolio">
+                    <button class="filter-tab" role="tab" type="button" aria-selected="true" data-filter="all">All platforms</button>
+                    <button class="filter-tab" role="tab" type="button" aria-selected="false" data-filter="flutter">Flutter</button>
+                    <button class="filter-tab" role="tab" type="button" aria-selected="false" data-filter="android">Android</button>
+                    <button class="filter-tab" role="tab" type="button" aria-selected="false" data-filter="fintech">Fintech &amp; Logistics</button>
+                    <span class="filter-indicator" id="filter-indicator" aria-hidden="true"></span>
                 </div>
 
-                <!-- Silk MM -->
-                <div class="p-5 border border-slate-100 rounded-xl hover:border-blue-200 transition">
-                    <div class="flex justify-between items-start mb-3">
-                        <h4 class="font-bold text-slate-900">Silk MM Group</h4>
-                        <a href="https://play.google.com/store/apps/details?id=com.be4em.silk" target="_blank" class="text-blue-600"><i class="fas fa-external-link-alt text-xs"></i></a>
-                    </div>
-                    <p class="text-xs text-slate-500 leading-relaxed mb-4">Digital company profile and portfolio app for Silk MM Group.</p>
-                    <span class="tech-tag">Android</span>
-                </div>
-
-                <!-- Clinic Gulf -->
-                <div class="p-5 border border-slate-100 rounded-xl hover:border-blue-200 transition">
-                    <h4 class="font-bold text-slate-900 mb-1">Clinic Gulf</h4>
-                    <p class="text-xs text-slate-500 leading-relaxed mb-4">Kuwait's #1 clinic booking app. Search and book doctors by location.</p>
-                    <span class="tech-tag">Android</span>
-                </div>
-
-                <!-- Ro5sa -->
-                <div class="p-5 border border-slate-100 rounded-xl hover:border-blue-200 transition">
-                    <h4 class="font-bold text-slate-900 mb-1">Ro5sa</h4>
-                    <p class="text-xs text-slate-500 leading-relaxed mb-4">Marketplace connecting learners with driving instructors.</p>
-                    <span class="tech-tag">Android</span>
-                </div>
-
-                <!-- Elmoqawel -->
-                <div class="p-5 border border-slate-100 rounded-xl hover:border-blue-200 transition">
-                    <h4 class="font-bold text-slate-900 mb-1">Elmoqawel</h4>
-                    <p class="text-xs text-slate-500 leading-relaxed mb-4">Aggregator for contractors and construction needs.</p>
-                    <span class="tech-tag">Android</span>
-                </div>
-
-                <!-- My Safe Road -->
-                <div class="p-5 border border-slate-100 rounded-xl hover:border-blue-200 transition">
-                    <h4 class="font-bold text-slate-900 mb-1">My Safe Road</h4>
-                    <p class="text-xs text-slate-500 leading-relaxed mb-4">GPS-based traffic congestion and real-time road condition app.</p>
-                    <span class="tech-tag">Android</span>
-                </div>
-
-                <!-- Hugu -->
-                <div class="p-5 border border-slate-100 rounded-xl hover:border-blue-200 transition">
-                    <h4 class="font-bold text-slate-900 mb-1">Hugu</h4>
-                    <p class="text-xs text-slate-500 leading-relaxed mb-4">Worldwide gift delivery app for coffee, donuts, and more.</p>
-                    <span class="tech-tag">Android</span>
-                </div>
-
-                <!-- Famous -->
-                <div class="p-5 border border-slate-100 rounded-xl hover:border-blue-200 transition">
-                    <h4 class="font-bold text-slate-900 mb-1">Famous</h4>
-                    <p class="text-xs text-slate-500 leading-relaxed mb-4">Story-sharing platform connecting users with common interests.</p>
-                    <span class="tech-tag">Android</span>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Experience Section -->
-    <section id="experience" class="section-spacing px-6 bg-slate-50/50 border-y border-slate-50">
-        <div class="max-w-6xl mx-auto">
-            <div class="mb-16">
-                <div class="line-accent"></div>
-                <h2 class="text-3xl font-extrabold text-slate-900">Career Timeline</h2>
-            </div>
-
-            <div class="space-y-10">
-                <!-- Kazyon -->
-                <div class="card-light p-8 rounded-2xl group flex flex-col md:flex-row gap-8">
-                    <div class="md:w-1/4">
-                        <p class="text-sm font-bold text-blue-600 uppercase mb-1 tracking-wider">June 2023 – Present</p>
-                        <p class="text-slate-400 text-sm">Cairo, Egypt</p>
-                    </div>
-                    <div class="flex-1">
-                        <div class="flex items-center gap-3 mb-2">
-                            <h3 class="text-xl font-bold">Platform Applications Manager</h3>
-                            <a href="https://www.linkedin.com/company/kazyon-plus/" target="_blank" class="text-slate-300 hover:text-blue-600"><i class="fab fa-linkedin text-lg"></i></a>
+                <!-- Editorial 2-Column Asymmetric Showcase -->
+                <div class="portfolio-grid" id="portfolio-grid">
+                    <!-- Kazyon Plus -->
+                    <article class="project-item featured-wide reveal" data-categories="flutter android fintech">
+                        <div class="project-top">
+                            <div class="project-heading-group">
+                                <h3>Kazyon Plus</h3>
+                                <p class="project-meta">Android · Flutter · Fintech</p>
+                            </div>
+                            <svg class="project-motif" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                                <rect x="4" y="4" width="14" height="14"/>
+                                <rect x="22" y="4" width="14" height="14"/>
+                                <rect x="4" y="22" width="32" height="14"/>
+                                <line x1="11" y1="29" x2="29" y2="29"/>
+                            </svg>
                         </div>
-                        <p class="text-lg font-semibold text-slate-700 mb-4">Kazyon Plus</p>
-                        <ul class="space-y-3 text-slate-500 text-sm max-w-2xl">
-                            <li>• Directing end-to-end mobile strategy for Android, iOS & Flutter applications.</li>
-                            <li>• Architecting scalable fintech & e-commerce flows serving millions of transactions.</li>
-                            <li>• Mentoring cross-functional teams and optimizing CI/CD build performance.</li>
+                        <p class="project-desc">All-in-one loyalty, payments, and online grocery platform. Complex fintech integration with millions of transactions.</p>
+                        <div class="store-links">
+                            <a href="https://play.google.com/store/apps/details?id=com.kazyon.customer" target="_blank" rel="noopener noreferrer" class="store-link">
+                                <span>Play Store</span>
+                                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M4.5 11.5L11.5 4.5M6 4.5h5.5V10"/></svg>
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- Abdal Suite -->
+                    <article class="project-item featured-narrow reveal" data-categories="flutter">
+                        <div class="project-top">
+                            <div class="project-heading-group">
+                                <h3>Abdal Suite</h3>
+                                <p class="project-meta">Flutter · iOS &amp; Android · HR Tech</p>
+                            </div>
+                            <svg class="project-motif" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                                <circle cx="14" cy="14" r="8"/>
+                                <circle cx="26" cy="26" r="8"/>
+                                <line x1="20" y1="20" x2="34" y2="6"/>
+                            </svg>
+                        </div>
+                        <p class="project-desc">Ecosystem for Saudi staffing. Includes client booking, workforce management, and employee portals.</p>
+                        <div class="store-links">
+                            <a href="https://apps.apple.com/eg/app/abdal-home-services/id6472266122" target="_blank" rel="noopener noreferrer" class="store-link">
+                                <span>Home (iOS)</span>
+                                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M4.5 11.5L11.5 4.5M6 4.5h5.5V10"/></svg>
+                            </a>
+                            <a href="https://play.google.com/store/apps/details?id=com.code95.abdal.employee" target="_blank" rel="noopener noreferrer" class="store-link">
+                                <span>Employee (Android)</span>
+                                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M4.5 11.5L11.5 4.5M6 4.5h5.5V10"/></svg>
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- Maxab Ecosystem -->
+                    <article class="project-item featured-narrow reveal" data-categories="android fintech">
+                        <div class="project-top">
+                            <div class="project-heading-group">
+                                <h3>Maxab Ecosystem</h3>
+                                <p class="project-meta">Android · Kotlin · Logistics</p>
+                            </div>
+                            <svg class="project-motif" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                                <polygon points="20,4 36,13 36,27 20,36 4,27 4,13"/>
+                                <line x1="20" y1="4" x2="20" y2="36"/>
+                                <line x1="4" y1="13" x2="36" y2="27"/>
+                            </svg>
+                        </div>
+                        <p class="project-desc">Retailer, Sales, and Driver apps connecting food retailers with suppliers across Egypt from the ground up.</p>
+                        <div class="store-links">
+                            <a href="https://play.google.com/store/apps/details?id=com.maxab.maxab" target="_blank" rel="noopener noreferrer" class="store-link">
+                                <span>Retailer App</span>
+                                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M4.5 11.5L11.5 4.5M6 4.5h5.5V10"/></svg>
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- Goodsmart -->
+                    <article class="project-item featured-wide reveal" data-categories="android flutter">
+                        <div class="project-top">
+                            <div class="project-heading-group">
+                                <h3>Goodsmart</h3>
+                                <p class="project-meta">Android · Java · Flutter</p>
+                            </div>
+                            <svg class="project-motif" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                                <line x1="6" y1="8" x2="6" y2="32"/>
+                                <line x1="12" y1="8" x2="12" y2="32"/>
+                                <line x1="20" y1="8" x2="20" y2="32"/>
+                                <line x1="26" y1="8" x2="26" y2="32"/>
+                                <line x1="34" y1="8" x2="34" y2="32"/>
+                            </svg>
+                        </div>
+                        <p class="project-desc">Premium contactless grocery shopping and inventory tracking system with real-time stock and barcode scanning.</p>
+                        <div class="store-links">
+                            <a href="https://play.google.com/store/apps/details?id=hussein.apps.talabaty" target="_blank" rel="noopener noreferrer" class="store-link">
+                                <span>Play Store</span>
+                                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M4.5 11.5L11.5 4.5M6 4.5h5.5V10"/></svg>
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- Akletna Ecosystem -->
+                    <article class="project-item featured-wide reveal" data-categories="flutter fintech">
+                        <div class="project-top">
+                            <div class="project-heading-group">
+                                <h3>Akletna Ecosystem</h3>
+                                <p class="project-meta">Flutter · Maps API · Payments</p>
+                            </div>
+                            <svg class="project-motif" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                                <circle cx="20" cy="20" r="14"/>
+                                <circle cx="20" cy="20" r="5"/>
+                                <line x1="20" y1="2" x2="20" y2="10"/>
+                                <line x1="20" y1="30" x2="20" y2="38"/>
+                                <line x1="2" y1="20" x2="10" y2="20"/>
+                                <line x1="30" y1="20" x2="38" y2="20"/>
+                            </svg>
+                        </div>
+                        <p class="project-desc">Food delivery and restaurant management ecosystem with Google Maps integration and payment gateways.</p>
+                        <div class="store-links">
+                            <a href="https://play.google.com/store/apps/details?id=com.akletna.client.akletna_client" target="_blank" rel="noopener noreferrer" class="store-link">
+                                <span>Client (Android)</span>
+                                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M4.5 11.5L11.5 4.5M6 4.5h5.5V10"/></svg>
+                            </a>
+                            <a href="https://apps.apple.com/us/app/akletna/id6744300268" target="_blank" rel="noopener noreferrer" class="store-link">
+                                <span>Client (iOS)</span>
+                                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M4.5 11.5L11.5 4.5M6 4.5h5.5V10"/></svg>
+                            </a>
+                            <a href="https://play.google.com/store/apps/details?id=com.akletna.partner.akletna_partner" target="_blank" rel="noopener noreferrer" class="store-link">
+                                <span>Partner (Android)</span>
+                                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M4.5 11.5L11.5 4.5M6 4.5h5.5V10"/></svg>
+                            </a>
+                            <a href="https://apps.apple.com/us/app/akletna-partner/id6743355514" target="_blank" rel="noopener noreferrer" class="store-link">
+                                <span>Partner (iOS)</span>
+                                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M4.5 11.5L11.5 4.5M6 4.5h5.5V10"/></svg>
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- Elevate Fitness -->
+                    <article class="project-item featured-narrow reveal" data-categories="flutter">
+                        <div class="project-top">
+                            <div class="project-heading-group">
+                                <h3>Elevate Fitness</h3>
+                                <p class="project-meta">Flutter · Booking</p>
+                            </div>
+                            <svg class="project-motif" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                                <polyline points="4,30 14,18 22,24 36,8"/>
+                                <polyline points="28,8 36,8 36,16"/>
+                            </svg>
+                        </div>
+                        <p class="project-desc">Comprehensive fitness management app with session booking and progress tracking for gym communities.</p>
+                        <div class="store-links">
+                            <a href="https://play.google.com/store/apps/details?id=com.skywave.elevate" target="_blank" rel="noopener noreferrer" class="store-link">
+                                <span>Android</span>
+                                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M4.5 11.5L11.5 4.5M6 4.5h5.5V10"/></svg>
+                            </a>
+                            <a href="https://apps.apple.com/us/app/elevate-egypt/id1603366568" target="_blank" rel="noopener noreferrer" class="store-link">
+                                <span>iOS</span>
+                                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M4.5 11.5L11.5 4.5M6 4.5h5.5V10"/></svg>
+                            </a>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: Project Archive -->
+        <section id="archive" class="section section-white">
+            <div class="container">
+                <div class="section-header reveal">
+                    <h2>Project archive</h2>
+                    <p class="section-lead">Additional shipped applications across home services, marketplaces, healthcare, and mobility.</p>
+                </div>
+
+                <div class="archive-list">
+                    <div class="archive-row reveal">
+                        <h3>Modeer AlBait</h3>
+                        <p class="archive-desc">Home services app with task scheduling and maintenance booking.</p>
+                        <span class="archive-platform">Flutter</span>
+                        <div class="archive-links">
+                            <a href="https://play.google.com/store/apps/details?id=com.amanah.modeer_albait" target="_blank" rel="noopener noreferrer" class="store-link">User Android</a>
+                            <a href="https://apps.apple.com/us/app/mudeer-%D9%85%D8%AF%D9%8A%D8%B1/id6477758512" target="_blank" rel="noopener noreferrer" class="store-link">User iOS</a>
+                            <a href="https://play.google.com/store/apps/details?id=com.moderalbaittech.moderalbaittech" target="_blank" rel="noopener noreferrer" class="store-link">Technician Android</a>
+                        </div>
+                    </div>
+
+                    <div class="archive-row reveal">
+                        <h3>Bya3h Marketplace</h3>
+                        <p class="archive-desc">C2C bridge for buyers and sellers to manage listed products.</p>
+                        <span class="archive-platform">Android</span>
+                        <div class="archive-links">
+                            <a href="https://play.google.com/store/apps/details?id=com.application.bya3h" target="_blank" rel="noopener noreferrer" class="store-link">Play Store</a>
+                        </div>
+                    </div>
+
+                    <div class="archive-row reveal">
+                        <h3>Silk MM Group</h3>
+                        <p class="archive-desc">Digital company profile and portfolio app for Silk MM Group.</p>
+                        <span class="archive-platform">Android</span>
+                        <div class="archive-links">
+                            <a href="https://play.google.com/store/apps/details?id=com.be4em.silk" target="_blank" rel="noopener noreferrer" class="store-link">Play Store</a>
+                        </div>
+                    </div>
+
+                    <div class="archive-row reveal">
+                        <h3>Clinic Gulf</h3>
+                        <p class="archive-desc">Kuwait's #1 clinic booking app. Search and book doctors by location.</p>
+                        <span class="archive-platform">Android</span>
+                        <div class="archive-links"></div>
+                    </div>
+
+                    <div class="archive-row reveal">
+                        <h3>Ro5sa</h3>
+                        <p class="archive-desc">Marketplace connecting learners with driving instructors.</p>
+                        <span class="archive-platform">Android</span>
+                        <div class="archive-links"></div>
+                    </div>
+
+                    <div class="archive-row reveal">
+                        <h3>Elmoqawel</h3>
+                        <p class="archive-desc">Aggregator for contractors and construction needs.</p>
+                        <span class="archive-platform">Android</span>
+                        <div class="archive-links"></div>
+                    </div>
+
+                    <div class="archive-row reveal">
+                        <h3>My Safe Road</h3>
+                        <p class="archive-desc">GPS-based traffic congestion and real-time road condition app.</p>
+                        <span class="archive-platform">Android</span>
+                        <div class="archive-links"></div>
+                    </div>
+
+                    <div class="archive-row reveal">
+                        <h3>Hugu</h3>
+                        <p class="archive-desc">Worldwide gift delivery app for coffee, donuts, and more.</p>
+                        <span class="archive-platform">Android</span>
+                        <div class="archive-links"></div>
+                    </div>
+
+                    <div class="archive-row reveal">
+                        <h3>Famous</h3>
+                        <p class="archive-desc">Story-sharing platform connecting users with common interests.</p>
+                        <span class="archive-platform">Android</span>
+                        <div class="archive-links"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 4: Career Timeline -->
+        <section id="experience" class="section section-stone">
+            <div class="container">
+                <div class="timeline-layout">
+                    <div class="timeline-sticky reveal">
+                        <h2>Career timeline</h2>
+                    </div>
+
+                    <div class="timeline-list">
+                        <!-- Kazyon Plus -->
+                        <article class="timeline-entry reveal">
+                            <div class="timeline-date-col">
+                                <span class="timeline-date tabular">June 2023 to Present</span>
+                                <span class="timeline-location">Cairo, Egypt</span>
+                            </div>
+                            <div>
+                                <div class="timeline-role-header">
+                                    <h3>Platform Applications Manager</h3>
+                                </div>
+                                <a href="https://www.linkedin.com/company/kazyon-plus/" target="_blank" rel="noopener noreferrer" class="timeline-company">
+                                    <span>Kazyon Plus</span>
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+                                </a>
+                                <ul class="timeline-bullets">
+                                    <li>Directing end-to-end mobile strategy for Android, iOS &amp; Flutter applications.</li>
+                                    <li>Architecting scalable fintech &amp; e-commerce flows serving millions of transactions.</li>
+                                    <li>Mentoring cross-functional teams and optimizing CI/CD build performance.</li>
+                                </ul>
+                            </div>
+                        </article>
+
+                        <!-- Capiter -->
+                        <article class="timeline-entry reveal">
+                            <div class="timeline-date-col">
+                                <span class="timeline-date tabular">2021 to 2022</span>
+                            </div>
+                            <div>
+                                <div class="timeline-role-header">
+                                    <h3>Senior Android Developer</h3>
+                                </div>
+                                <a href="https://www.linkedin.com/company/capiter/" target="_blank" rel="noopener noreferrer" class="timeline-company">
+                                    <span>Capiter</span>
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+                                </a>
+                                <ul class="timeline-bullets">
+                                    <li>Refactored the Sales Agent app and enhanced the Merchant app for national logistics scale.</li>
+                                </ul>
+                            </div>
+                        </article>
+
+                        <!-- Maxab -->
+                        <article class="timeline-entry reveal">
+                            <div class="timeline-date-col">
+                                <span class="timeline-date tabular">2020 to 2021</span>
+                            </div>
+                            <div>
+                                <div class="timeline-role-header">
+                                    <h3>Senior Android Developer</h3>
+                                </div>
+                                <a href="https://www.linkedin.com/company/maxab/" target="_blank" rel="noopener noreferrer" class="timeline-company">
+                                    <span>Maxab</span>
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+                                </a>
+                                <ul class="timeline-bullets">
+                                    <li>Developed the entire Retailer, Sales, and Driver suite from scratch using Kotlin and MVI.</li>
+                                </ul>
+                            </div>
+                        </article>
+
+                        <!-- Goodsmart -->
+                        <article class="timeline-entry reveal">
+                            <div class="timeline-date-col">
+                                <span class="timeline-date tabular">Nov 2018 to Feb 2020</span>
+                            </div>
+                            <div>
+                                <div class="timeline-role-header">
+                                    <h3>Senior Android Developer</h3>
+                                </div>
+                                <a href="https://www.linkedin.com/company/goodsmart-egypt/" target="_blank" rel="noopener noreferrer" class="timeline-company">
+                                    <span>Goodsmart</span>
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+                                </a>
+                                <ul class="timeline-bullets">
+                                    <li>Designing and developing Goodsmart grocery applications.</li>
+                                    <li>Bug fixing and improving application performance.</li>
+                                </ul>
+                            </div>
+                        </article>
+
+                        <!-- Spell Advertising LLC -->
+                        <article class="timeline-entry reveal">
+                            <div class="timeline-date-col">
+                                <span class="timeline-date tabular">Sep 2016 to Nov 2018</span>
+                            </div>
+                            <div>
+                                <div class="timeline-role-header">
+                                    <h3>Android Developer</h3>
+                                </div>
+                                <p class="timeline-company">Spell Advertising LLC</p>
+                                <ul class="timeline-bullets">
+                                    <li>Developed and tested native Android applications with UI, core functionality, and third-party SDKs.</li>
+                                    <li>Collaborated with cross-functional teams to define and ship new features.</li>
+                                </ul>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 5: Stack & Expertise (Dark Obsidian Band) -->
+        <section id="skills" class="section section-dark">
+            <div class="container">
+                <div class="section-header reveal">
+                    <h2>Stack and expertise</h2>
+                </div>
+
+                <div class="skills-grid">
+                    <div class="skill-col reveal">
+                        <h3>Mobile Core</h3>
+                        <ul class="skill-list">
+                            <li>Android (Kotlin/Java)</li>
+                            <li>Flutter (Dart)</li>
+                            <li>Jetpack Compose</li>
+                            <li>BLoC / Riverpod</li>
+                        </ul>
+                    </div>
+
+                    <div class="skill-col reveal">
+                        <h3>Backend &amp; APIs</h3>
+                        <ul class="skill-list">
+                            <li>Java Spring Boot</li>
+                            <li>Hibernate / JPA</li>
+                            <li>RESTful APIs</li>
+                            <li>GraphQL</li>
+                        </ul>
+                    </div>
+
+                    <div class="skill-col reveal">
+                        <h3>DevOps &amp; Cloud</h3>
+                        <ul class="skill-list">
+                            <li>Docker &amp; K8s</li>
+                            <li>Jenkins / CI/CD</li>
+                            <li>AWS / GCP</li>
+                            <li>Nginx</li>
+                        </ul>
+                    </div>
+
+                    <div class="skill-col reveal">
+                        <h3>Strategy</h3>
+                        <ul class="skill-list">
+                            <li>Architecture Design</li>
+                            <li>Agile Leadership</li>
+                            <li>Product Roadmap</li>
+                            <li>Technical Mentoring</li>
                         </ul>
                     </div>
                 </div>
+            </div>
+        </section>
+    </main>
 
-                <!-- Capiter -->
-                <div class="card-light p-8 rounded-2xl group flex flex-col md:flex-row gap-8">
-                    <div class="md:w-1/4">
-                        <p class="text-sm font-bold text-slate-400 uppercase mb-1 tracking-wider">2021 – 2022</p>
-                    </div>
-                    <div class="flex-1">
-                        <div class="flex items-center gap-3 mb-2">
-                            <h3 class="text-xl font-bold">Senior Android Developer</h3>
-                            <a href="https://www.linkedin.com/company/capiter/" target="_blank" class="text-slate-300 hover:text-blue-600"><i class="fab fa-linkedin text-lg"></i></a>
-                        </div>
-                        <p class="text-lg font-semibold text-slate-700 mb-2">Capiter</p>
-                        <p class="text-slate-500 text-sm">Refactored the Sales Agent app and enhanced the Merchant app for national logistics scale.</p>
-                    </div>
-                </div>
-
-                <!-- Maxab -->
-                <div class="card-light p-8 rounded-2xl group flex flex-col md:flex-row gap-8">
-                    <div class="md:w-1/4">
-                        <p class="text-sm font-bold text-slate-400 uppercase mb-1 tracking-wider">2020 – 2021</p>
-                    </div>
-                    <div class="flex-1">
-                        <div class="flex items-center gap-3 mb-2">
-                            <h3 class="text-xl font-bold">Senior Android Developer</h3>
-                            <a href="https://www.linkedin.com/company/maxab/" target="_blank" class="text-slate-300 hover:text-blue-600"><i class="fab fa-linkedin text-lg"></i></a>
-                        </div>
-                        <p class="text-lg font-semibold text-slate-700 mb-2">Maxab</p>
-                        <p class="text-slate-500 text-sm">Developed the entire Retailer, Sales, and Driver suite from scratch using Kotlin and MVI.</p>
-                    </div>
-                </div>
-
-                <!-- Goodsmart -->
-                <div class="card-light p-8 rounded-2xl group flex flex-col md:flex-row gap-8">
-                    <div class="md:w-1/4">
-                        <p class="text-sm font-bold text-slate-400 uppercase mb-1 tracking-wider">Nov 2018 – Feb 2020</p>
-                    </div>
-                    <div class="flex-1">
-                        <div class="flex items-center gap-3 mb-2">
-                            <h3 class="text-xl font-bold">Senior Android Developer</h3>
-                            <a href="https://www.linkedin.com/company/goodsmart-egypt/" target="_blank" class="text-slate-300 hover:text-blue-600"><i class="fab fa-linkedin text-lg"></i></a>
-                        </div>
-                        <p class="text-lg font-semibold text-slate-700 mb-4">Goodsmart</p>
-                        <ul class="space-y-3 text-slate-500 text-sm max-w-2xl">
-                            <li>• Designing and developing Goodsmart grocery applications.</li>
-                            <li>• Bug fixing and improving application performance.</li>
-                        </ul>
-                    </div>
-                </div>
-
-                <!-- Spell Advertising -->
-                <div class="card-light p-8 rounded-2xl group flex flex-col md:flex-row gap-8">
-                    <div class="md:w-1/4">
-                        <p class="text-sm font-bold text-slate-400 uppercase mb-1 tracking-wider">Sep 2016 – Nov 2018</p>
-                    </div>
-                    <div class="flex-1">
-                        <div class="flex items-center gap-3 mb-2">
-                            <h3 class="text-xl font-bold">Android Developer</h3>
-                        </div>
-                        <p class="text-lg font-semibold text-slate-700 mb-4">Spell Advertising LLC</p>
-                        <ul class="space-y-3 text-slate-500 text-sm max-w-2xl">
-                            <li>• Developed and tested native Android applications with UI, core functionality, and third-party SDKs.</li>
-                            <li>• Collaborated with cross-functional teams to define and ship new features.</li>
-                        </ul>
+    <!-- Section 6: Contact Footer -->
+    <footer id="contact" class="site-footer">
+        <div class="container">
+            <div class="footer-main reveal">
+                <h2>Let's build together.</h2>
+                <p class="section-lead">Ready to architect your next large-scale mobile solution.</p>
+                <div class="footer-actions">
+                    <a href="mailto:ahmedsaberdroid@gmail.com" class="btn-primary">Email Ahmed</a>
+                    <div class="footer-links">
+                        <a href="tel:+2001147871983" class="inline-link-light tabular">+20 01147871983</a>
+                        <a href="https://www.linkedin.com/in/ahmedsaber2" target="_blank" rel="noopener noreferrer" class="inline-link-light">LinkedIn</a>
+                        <a href="https://github.com/AhmedSaber0" target="_blank" rel="noopener noreferrer" class="inline-link-light">GitHub</a>
                     </div>
                 </div>
             </div>
-        </div>
-    </section>
 
-    <!-- Skills Section -->
-    <section id="skills" class="section-spacing px-6">
-        <div class="max-w-6xl mx-auto text-center">
-            <h2 class="text-2xl font-bold text-slate-900 mb-12">Stack & Expertise</h2>
-            <div class="grid grid-cols-2 md:grid-cols-4 gap-12">
-                <div>
-                    <h4 class="font-bold text-slate-900 mb-4">Mobile Core</h4>
-                    <p class="text-sm text-slate-500 leading-loose">Android (Kotlin/Java)<br/>Flutter (Dart)<br/>Jetpack Compose<br/>BLoC / Riverpod</p>
-                </div>
-                <div>
-                    <h4 class="font-bold text-slate-900 mb-4">Backend & APIs</h4>
-                    <p class="text-sm text-slate-500 leading-loose">Java Spring Boot<br/>Hibernate / JPA<br/>RESTful APIs<br/>GraphQL</p>
-                </div>
-                <div>
-                    <h4 class="font-bold text-slate-900 mb-4">DevOps & Cloud</h4>
-                    <p class="text-sm text-slate-500 leading-loose">Docker & K8s<br/>Jenkins / CI/CD<br/>AWS / GCP<br/>Nginx</p>
-                </div>
-                <div>
-                    <h4 class="font-bold text-slate-900 mb-4">Strategy</h4>
-                    <p class="text-sm text-slate-500 leading-loose">Architecture Design<br/>Agile Leadership<br/>Product Roadmap<br/>Technical Mentoring</p>
-                </div>
+            <div class="footer-bottom">
+                <p>&copy; <span id="current-year" class="tabular"></span> Ahmed Saber. Tech Lead &amp; Solutions Architect.</p>
             </div>
-        </div>
-    </section>
-
-    <!-- Contact Section -->
-    <footer id="contact" class="pt-20 pb-16 px-6 border-t border-slate-100">
-        <div class="max-w-6xl mx-auto text-center">
-            <h2 class="text-4xl font-extrabold text-slate-900 mb-4 tracking-tight">Let's build together.</h2>
-            <p class="text-slate-500 mb-8">Ready to architect your next large-scale mobile solution.</p>
-            <div class="flex flex-wrap justify-center gap-4 mb-12">
-                <a href="mailto:ahmedsaberdroid@gmail.com" class="btn-primary px-8 py-3 rounded-lg font-bold">Email Me</a>
-                <a href="https://www.linkedin.com/in/ahmedsaber2" target="_blank" class="px-8 py-3 border border-slate-200 rounded-lg font-bold hover:bg-slate-50 transition">LinkedIn</a>
-            </div>
-            <p class="text-xs text-slate-400 font-medium uppercase tracking-widest">&copy; <script>document.write(new Date().getFullYear())</script> Ahmed Saber. Tech Lead | Architect.</p>
         </div>
     </footer>
 
+    <script>
+        (function () {
+            'use strict';
+
+            // 1. Dynamic Copyright Year
+            const yearEl = document.getElementById('current-year');
+            if (yearEl) {
+                yearEl.textContent = new Date().getFullYear();
+            }
+
+            // 2. Sticky Navbar Scroll State
+            const header = document.getElementById('site-header');
+            function updateHeaderState() {
+                if (!header) return;
+                if (window.scrollY > 60) {
+                    header.classList.add('scrolled');
+                } else {
+                    header.classList.remove('scrolled');
+                }
+            }
+            window.addEventListener('scroll', updateHeaderState, { passive: true });
+            updateHeaderState();
+
+            // 3. Mobile Navigation Drawer
+            const navToggle = document.getElementById('nav-toggle');
+            const mobileDrawer = document.getElementById('mobile-drawer');
+            const mobileLinks = document.querySelectorAll('.mobile-nav-link');
+
+            function setDrawerOpen(isOpen) {
+                if (!navToggle || !mobileDrawer) return;
+                navToggle.setAttribute('aria-expanded', String(isOpen));
+                mobileDrawer.setAttribute('aria-hidden', String(!isOpen));
+                mobileDrawer.classList.toggle('open', isOpen);
+                document.body.style.overflow = isOpen ? 'hidden' : '';
+            }
+
+            if (navToggle) {
+                navToggle.addEventListener('click', function () {
+                    const expanded = navToggle.getAttribute('aria-expanded') === 'true';
+                    setDrawerOpen(!expanded);
+                });
+            }
+
+            mobileLinks.forEach(function (link) {
+                link.addEventListener('click', function () {
+                    setDrawerOpen(false);
+                });
+            });
+
+            window.addEventListener('keydown', function (e) {
+                if (e.key === 'Escape' && mobileDrawer && mobileDrawer.classList.contains('open')) {
+                    setDrawerOpen(false);
+                    navToggle.focus();
+                }
+            });
+
+            // 4. Segmented Tab Control for Core Portfolio Filtering
+            const filterTabs = Array.from(document.querySelectorAll('.filter-tab'));
+            const filterIndicator = document.getElementById('filter-indicator');
+            const projectItems = Array.from(document.querySelectorAll('.project-item'));
+
+            function moveIndicator(activeTab) {
+                if (!filterIndicator || !activeTab) return;
+                filterIndicator.style.width = activeTab.offsetWidth + 'px';
+                filterIndicator.style.transform = 'translateX(' + activeTab.offsetLeft + 'px)';
+            }
+
+            function applyFilter(filterValue) {
+                projectItems.forEach(function (item) {
+                    const categories = (item.getAttribute('data-categories') || '').split(' ');
+                    const matches = filterValue === 'all' || categories.includes(filterValue);
+                    item.classList.toggle('is-hidden', !matches);
+                });
+            }
+
+            filterTabs.forEach(function (tab) {
+                tab.addEventListener('click', function () {
+                    filterTabs.forEach(function (t) {
+                        t.setAttribute('aria-selected', 'false');
+                    });
+                    tab.setAttribute('aria-selected', 'true');
+                    moveIndicator(tab);
+                    applyFilter(tab.getAttribute('data-filter'));
+                });
+            });
+
+            window.addEventListener('resize', function () {
+                const active = filterTabs.find(function (t) {
+                    return t.getAttribute('aria-selected') === 'true';
+                });
+                moveIndicator(active);
+            });
+
+            // Initialize indicator position after fonts settle
+            if (document.fonts && document.fonts.ready) {
+                document.fonts.ready.then(function () {
+                    moveIndicator(filterTabs[0]);
+                });
+            } else {
+                moveIndicator(filterTabs[0]);
+            }
+
+            // 5. Progressive Scroll Reveal (Guaranteed Fallback)
+            const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            const revealEls = Array.from(document.querySelectorAll('.reveal'));
+
+            if (!prefersReducedMotion && 'IntersectionObserver' in window) {
+                document.documentElement.classList.add('js-enhanced');
+                const observer = new IntersectionObserver(function (entries, obs) {
+                    entries.forEach(function (entry) {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('is-visible');
+                            obs.unobserve(entry.target);
+                        }
+                    });
+                }, { threshold: 0.08, rootMargin: '0px 0px -24px 0px' });
+
+                revealEls.forEach(function (el) {
+                    observer.observe(el);
+                });
+            }
+
+            // 6. Subtle Interactive Architectural Blueprint Canvas in Hero
+            const canvas = document.getElementById('hero-canvas');
+            if (canvas) {
+                const ctx = canvas.getContext('2d');
+                let width = 0;
+                let height = 0;
+                let dpr = Math.min(window.devicePixelRatio || 1, 2);
+                let pointer = { x: -9999, y: -9999, active: false };
+                let nodes = [];
+                let animId = null;
+
+                function buildGrid() {
+                    const spacing = width < 768 ? 56 : 72;
+                    nodes = [];
+                    for (let x = spacing / 2; x < width; x += spacing) {
+                        for (let y = spacing / 2; y < height; y += spacing) {
+                            nodes.push({ baseX: x, baseY: y, x: x, y: y });
+                        }
+                    }
+                }
+
+                function resizeCanvas() {
+                    const rect = canvas.parentElement.getBoundingClientRect();
+                    width = rect.width;
+                    height = rect.height;
+                    canvas.width = Math.floor(width * dpr);
+                    canvas.height = Math.floor(height * dpr);
+                    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+                    buildGrid();
+                    drawFrame();
+                }
+
+                function drawFrame() {
+                    ctx.clearRect(0, 0, width, height);
+
+                    const spacing = width < 768 ? 56 : 72;
+
+                    // Hairline architectural grid
+                    ctx.strokeStyle = 'rgba(244, 246, 248, 0.045)';
+                    ctx.lineWidth = 1;
+                    ctx.beginPath();
+                    for (let x = spacing / 2; x < width; x += spacing) {
+                        ctx.moveTo(x, 0);
+                        ctx.lineTo(x, height);
+                    }
+                    for (let y = spacing / 2; y < height; y += spacing) {
+                        ctx.moveTo(0, y);
+                        ctx.lineTo(width, y);
+                    }
+                    ctx.stroke();
+
+                    // Geometric nodes with gentle cursor reaction
+                    const influenceRadius = 180;
+                    for (let i = 0; i < nodes.length; i++) {
+                        const n = nodes[i];
+                        let targetX = n.baseX;
+                        let targetY = n.baseY;
+                        let highlight = 0;
+
+                        if (!prefersReducedMotion && pointer.active) {
+                            const dx = pointer.x - n.baseX;
+                            const dy = pointer.y - n.baseY;
+                            const dist = Math.hypot(dx, dy);
+                            if (dist < influenceRadius) {
+                                const force = (1 - dist / influenceRadius);
+                                targetX = n.baseX + dx * force * 0.08;
+                                targetY = n.baseY + dy * force * 0.08;
+                                highlight = force;
+                            }
+                        }
+
+                        n.x += (targetX - n.x) * 0.14;
+                        n.y += (targetY - n.y) * 0.14;
+
+                        if (highlight > 0.05) {
+                            ctx.fillStyle = 'rgba(20, 70, 255, ' + (0.25 + highlight * 0.65).toFixed(3) + ')';
+                            ctx.fillRect(n.x - 1.5, n.y - 1.5, 3, 3);
+                        } else {
+                            ctx.fillStyle = 'rgba(244, 246, 248, 0.14)';
+                            ctx.fillRect(n.x - 1, n.y - 1, 2, 2);
+                        }
+                    }
+                }
+
+                function tick() {
+                    drawFrame();
+                    animId = window.requestAnimationFrame(tick);
+                }
+
+                const heroSection = canvas.parentElement;
+                if (!prefersReducedMotion && heroSection) {
+                    heroSection.addEventListener('mousemove', function (e) {
+                        const rect = heroSection.getBoundingClientRect();
+                        pointer.x = e.clientX - rect.left;
+                        pointer.y = e.clientY - rect.top;
+                        pointer.active = true;
+                    }, { passive: true });
+
+                    heroSection.addEventListener('mouseleave', function () {
+                        pointer.active = false;
+                    });
+                }
+
+                window.addEventListener('resize', resizeCanvas);
+                window.addEventListener('load', function () {
+                    resizeCanvas();
+                    if (!prefersReducedMotion) {
+                        tick();
+                    }
+                });
+
+                // Immediate initial paint
+                resizeCanvas();
+            }
+        })();
+    </script>
 </body>
 </html>
